@@ -1,5 +1,3 @@
-# Flux principaux
-
 Trois mécanismes font vivre les contrats : les **appels de l'API**, l'**événement de panne** et le **scheduler**. Cette page les suit pas à pas, à travers les modules.
 
 ## Réservation d'un véhicule
