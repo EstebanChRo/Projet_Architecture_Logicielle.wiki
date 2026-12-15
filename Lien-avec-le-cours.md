@@ -1,5 +1,3 @@
-# Lien avec le cours
-
 Cette page relie chaque notion du cours d'architecture logicielle à son application dans le projet, et signale les écarts assumés.
 
 ## Architecture hexagonale
