@@ -6,7 +6,6 @@ Le sujet invite à compléter les règles. Ces cas demandent une décision du m�
 
 | Cas | Situation actuelle | Piste |
 | --- | --- | --- |
-| Client absent (« no-show ») | Une réservation jamais démarrée reste `EN_ATTENTE` et bloque la suppression du client et du véhicule | Annulation automatique après la date de fin : proposée dans la PR #19 |
 | Panne pendant une location | Le contrat `EN_COURS` est conservé, une alerte est journalisée | Véhicule de remplacement, ou clôture anticipée avec dédommagement |
 | Délai de grâce | Le contrat suivant est annulé dès son jour de début si le véhicule n'est pas rendu | Délai configurable avant l'annulation |
 | Historique | Supprimer un client ou un véhicule qui n'a que des contrats terminés laisse ces contrats sans référence | Suppression logique (archivage), ou refus dès qu'un historique existe |
