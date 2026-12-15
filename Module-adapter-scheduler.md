@@ -4,12 +4,13 @@ Dépendances : `domain`, Spring Context. L'activation de `@EnableScheduling` app
 
 ## `ContratScheduler`
 
-Chaque cycle enchaîne deux étapes indépendantes : si l'une échoue, l'autre s'exécute quand même.
+Chaque cycle enchaîne trois étapes indépendantes : si l'une échoue, les autres s'exécutent quand même.
 
 1. **Le temps qui passe**
    1. `markLateContracts` : les contrats `EN_COURS` dont la date de fin est passée deviennent `EN_RETARD`.
    2. `cancelContractsWithUnreturnedVehicle` : les contrats `EN_ATTENTE` qui ne peuvent pas démarrer, parce que le véhicule n'a pas été rendu, deviennent `ANNULE`.
-2. **Filet de sécurité « panne »** : `cancelPendingContractsOfDamagedVehicles` annule les contrats `EN_ATTENTE` des véhicules `EN_PANNE` que le listener n'a pas traités. Une annulation faite ici est journalisée en `WARN`.
+2. **Réservations expirées** (PR #19) : `cancelExpiredPendingContracts` annule les contrats `EN_ATTENTE` jamais démarrés dont la date de fin est passée (client absent, « no-show »). Une annulation faite ici est journalisée en `INFO`.
+3. **Filet de sécurité « panne »** : `cancelPendingContractsOfDamagedVehicles` annule les contrats `EN_ATTENTE` des véhicules `EN_PANNE` que le listener n'a pas traités. Une annulation faite ici est journalisée en `WARN`.
 
 L'ordre de l'étape 1 compte : le second traitement doit voir les contrats que le premier vient de passer `EN_RETARD`.
 
@@ -21,8 +22,8 @@ L'ordre de l'étape 1 compte : le second traitement doit voir les contrats que l
 - **Idempotence** : garantie par le domaine. Relancer un cycle ne retraite pas les contrats déjà traités.
 - **Plusieurs instances** : le scheduler ne se coordonne pas entre instances. On le désactive sur les instances secondaires avec `scheduler.actif=false`.
 
-## Tests (8)
+## Tests (10)
 
-- `ContratSchedulerTest` : ordre des appels, indépendance des étapes, gestion des erreurs, reprise au cycle suivant (Mockito).
+- `ContratSchedulerTest` : ordre des appels des trois étapes, indépendance des étapes, gestion des erreurs, reprise au cycle suivant (Mockito).
 - `ContratSchedulerIntegrationTest` : exécution périodique réelle dans un contexte Spring minimal (Awaitility).
 - `ContratSchedulerIdempotenceTest` : cycles répétés avec le vrai `ContractService`, des persistances en mémoire et une `Clock` fixe ; aucun enregistrement supplémentaire après le premier cycle.

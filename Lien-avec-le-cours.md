@@ -4,7 +4,7 @@ Cette page relie chaque notion du cours d'architecture logicielle à son applica
 
 | Notion du cours | Dans le projet |
 | --- | --- |
-| Le domaine est indépendant de la technique et testable seul | Module `domain` sans framework ; vérifié par `ArchitectureTest` ; 55 tests en Java pur |
+| Le domaine est indépendant de la technique et testable seul | Module `domain` sans framework ; vérifié par `ArchitectureTest` ; 57 tests en Java pur |
 | Ports IN : ce que le domaine propose | `ClientUseCase`, `VehiculeUseCase`, `ContractUseCase` |
 | Ports OUT : ce dont le domaine a besoin | 3 `PersistenceProvider` et `VehiculeStatutEventPublisher` |
 | Adapters IN (REST, lecteurs d'événements, batchs) | `adapter-rest`, `adapter-listener`, `adapter-scheduler` |

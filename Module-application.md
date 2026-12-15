@@ -29,9 +29,9 @@ Le détail du mécanisme transactionnel est dans [Choix d'architecture](Choix-d-
 - Le `Dockerfile` est multi-étapes : build Maven, puis exécution sur `eclipse-temurin:21-jre-alpine`, avec un utilisateur non root. Le jar est découpé en couches pour accélérer les reconstructions.
 - MongoDB n'est sur aucun port public : seul le port 8080 de l'API est exposé. `compose.dev.yaml` publie MongoDB sur `127.0.0.1` pour le développement.
 
-## Tests (14)
+## Tests (20)
 
-- `ArchitectureTest` (ArchUnit) : le domaine ne dépend d'aucun framework ni adapter ; les adapters ne dépendent pas les uns des autres et passent par les ports.
+- `ArchitectureTest` (ArchUnit, 6 règles) : le domaine ne dépend d'aucun framework ni adapter ; les adapters ne dépendent pas les uns des autres et passent par les ports.
 - `ApplicationWiringTest` : chaque port est implémenté par le bon bean, et `ContractUseCase` est bien le décorateur transactionnel.
 - `VehiculeEnPanneFlowTest` : la chaîne panne → writer → bus → listener → `ContractUseCase` dans le vrai contexte Spring.
 - `ExecuteurTransactionnelTest`, `TransactionConfigurationTest` : rejeu des conflits, reconnaissance des erreurs transitoires.
