@@ -20,7 +20,7 @@ Le cœur hexagonal : le modèle et toutes les règles métier de la location. **
 - **Le temps est injecté** par une `Clock`, ce qui rend les règles de date déterministes dans les tests.
 - **La concurrence est déclarée, pas implémentée** : `VehiculePersistenceProvider.verrouillerPourReservation` exprime le besoin (« une seule réservation à la fois sur ce véhicule ») ; c'est l'adapter MongoDB qui le réalise. Voir [Choix d'architecture](Choix-d-architecture#8-transactions-mongodb-autour-du-port-in).
 
-## Tests (55)
+## Tests (57)
 
 - `ValueObjectsTest`, `EntitesIdentityTest`, `ExceptionsMetierTest` : objets valeur, identité des entités, exceptions.
 - `ClientAndVehiculeValidatorTest`, `ContratValidatorTest` : unicité, louabilité, chevauchements.

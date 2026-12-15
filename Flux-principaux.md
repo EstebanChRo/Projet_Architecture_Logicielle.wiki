@@ -75,8 +75,12 @@ flowchart TB
         B["cancelContractsWithUnreturnedVehicle<br/>EN_ATTENTE bloqués par un retard → ANNULE"]
         A --> B
     end
-    B --> D
-    subgraph E2["Étape 2 : filet de sécurité « panne »"]
+    B --> X
+    subgraph E2["Étape 2 : réservations expirées"]
+        X["cancelExpiredPendingContracts<br/>EN_ATTENTE dont la date de fin est passée → ANNULE"]
+    end
+    X --> D
+    subgraph E3["Étape 3 : filet de sécurité « panne »"]
         D["cancelPendingContractsOfDamagedVehicles<br/>EN_ATTENTE d'un véhicule EN_PANNE → ANNULE"]
     end
 ```
@@ -84,4 +88,4 @@ flowchart TB
 - **L'ordre compte** dans l'étape 1 : un contrat doit d'abord passer `EN_RETARD` pour que le contrat suivant soit annulé.
 - **Idempotence** : relancer un cycle ne modifie rien de plus. C'est garanti par le domaine, pas par le scheduler (test `ContratSchedulerIdempotenceTest`).
 - `fixedDelay` : un cycle ne démarre qu'après la fin du précédent, donc deux cycles ne se chevauchent jamais sur une même instance.
-- La PR #19 ajoute une étape « réservations expirées » (client absent), décrite dans [Modèle métier](Modele-metier#règle-proposée-par-léquipe).
+- L'étape 2 (PR #19) annule les réservations jamais démarrées dont la période est passée (client absent). Elle est décrite dans [Modèle métier](Modele-metier#règle-ajoutée-par-léquipe).

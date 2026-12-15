@@ -2,7 +2,7 @@ Le projet sépare strictement le **métier** (les règles de location) de la **t
 
 ## Pourquoi ce choix
 
-- **Tester les règles métier seules**, sans base de données ni serveur web : les 55 tests du domaine tournent en quelques secondes avec des fausses persistances en mémoire.
+- **Tester les règles métier seules**, sans base de données ni serveur web : les 57 tests du domaine tournent en quelques secondes avec des fausses persistances en mémoire.
 - **Changer une technologie sans toucher au métier** : remplacer MongoDB par PostgreSQL ne demanderait qu'un nouvel adapter OUT ; ajouter un canal d'entrée (file de messages, serveur MCP pour un agent IA) qu'un nouvel adapter IN.
 - **Rendre les dépendances lisibles** : chaque module a un rôle unique, et un mauvais import est refusé à la compilation (Maven) ou par les tests (ArchUnit).
 

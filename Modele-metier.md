@@ -21,6 +21,7 @@ stateDiagram-v2
     EN_ATTENTE --> ANNULE : annulation manuelle
     EN_ATTENTE --> ANNULE : véhicule en panne (listener ou scheduler)
     EN_ATTENTE --> ANNULE : véhicule non rendu par le contrat précédent (scheduler)
+    EN_ATTENTE --> ANNULE : date de fin passée sans démarrage (scheduler)
     EN_COURS --> EN_RETARD : dateFin dépassée (scheduler)
     EN_COURS --> TERMINE : clôture
     EN_RETARD --> TERMINE : clôture
@@ -59,6 +60,7 @@ Une panne publie l'événement `VehiculeEnPanneEvent`, qui déclenche l'annulati
 | Panne → les contrats en attente du véhicule sont annulés | événement + listener, rattrapé par le scheduler |
 | Véhicule non rendu à la date de fin → contrat `EN_RETARD` | `ContratScheduler` → `markLateContracts` |
 | Retard bloquant le contrat suivant → contrat suivant `ANNULE` | `ContratScheduler` → `cancelContractsWithUnreturnedVehicle` |
+| *Règle ajoutée* : réservation jamais démarrée après sa date de fin → `ANNULE` | `ContratScheduler` → `cancelExpiredPendingContracts` |
 
 ## Règles de détail
 
@@ -67,9 +69,9 @@ Une panne publie l'événement `VehiculeEnPanneEvent`, qui déclenche l'annulati
 - **Suppressions** : refusées pour un client ou un véhicule qui a un contrat actif, et pour un véhicule en location.
 - **Retard** : la tolérance est de 0 jour. Un contrat passe `EN_RETARD` le lendemain de sa date de fin, et le contrat suivant est annulé dès son jour de début si le véhicule n'est pas rendu.
 
-## Règle proposée par l'équipe
+## Règle ajoutée par l'équipe
 
-Le sujet invite à compléter les règles sur le temps qui passe. L'équipe propose (PR #19) :
+Le sujet invite à compléter les règles sur le temps qui passe. L'équipe a ajouté (PR #19) :
 
 - **Client absent (« no-show »)** : une réservation `EN_ATTENTE` dont la date de fin est passée sans démarrage est annulée automatiquement par le scheduler. Sans cette règle, elle ne pourrait plus jamais démarrer (le démarrage est refusé après la date de fin) mais resterait active pour toujours, et bloquerait la suppression du client et du véhicule.
 
