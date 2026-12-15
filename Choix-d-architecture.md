@@ -1,5 +1,3 @@
-# Choix d'architecture
-
 Cette page recense les décisions importantes du projet. Pour chacune : le problème posé, la solution retenue, les alternatives écartées et ce que le choix implique.
 
 | # | Décision | En une phrase |
