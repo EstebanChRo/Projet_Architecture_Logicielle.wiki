@@ -1,5 +1,3 @@
-# Architecture hexagonale
-
 Le projet sépare strictement le **métier** (les règles de location) de la **technique** (HTTP, MongoDB, Spring). Le métier ne connaît aucune technologie : il expose ce qu'il sait faire (**ports IN**) et décrit ce dont il a besoin (**ports OUT**). Les **adapters** traduisent entre ces ports et le monde extérieur.
 
 ## Pourquoi ce choix
