@@ -1,4 +1,4 @@
-L'application couvre toutes les règles du sujet. Cette page liste ce qu'elle ne fait pas encore, et comment l'équipe le traiterait.
+L'application couvre toutes les règles du sujet. Cette page liste ce qu'elle ne fait pas encore, et comment l'équipe l'aurait traité.
 
 ## Cas métier non tranchés
 
